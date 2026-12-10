@@ -1,0 +1,80 @@
+#include <iostream>
+#include <conio.h>
+#include <Windows.h>
+
+using namespace std;
+
+const int SIZE_Y = 10;
+const int SIZE_X = 10;
+
+int main() {
+	//карта
+	int arr[SIZE_Y][SIZE_X] = {
+		{1,1,1,1,1,1,1,1,1,1},
+		{1,0,0,0,0,0,0,0,0,1},
+		{1,0,0,0,2,2,0,0,0,1},
+		{1,0,0,0,2,2,0,0,0,1},
+		{1,0,0,0,0,0,0,0,0,1},
+		{1,0,0,0,0,0,0,0,0,1},
+		{1,0,0,0,0,0,0,0,0,1},
+		{1,0,0,0,0,0,0,0,0,1},
+		{1,0,0,0,0,0,0,0,0,1},
+		{1,1,1,1,1,1,1,1,1,1}
+	};
+
+	int playerX = 2;
+	int playerY = 1;
+
+	while (true) {
+		system("cls");
+
+		for (int y = 0; y < SIZE_Y; y++) {
+			for (int x = 0; x < SIZE_X; x++) {
+				if (playerX == x && playerY == y) {
+
+					cout << "\x1b[93mP \x1b[0m";
+				}
+				else if (arr[y][x] == 2) {
+					cout << "\x1b[91m# \x1b[0m";
+				}
+				else if (arr[y][x] == 1) {
+					cout << "\x1b[93m##\x1b[0m";
+				}
+				else {
+					cout << "  ";
+				}
+			}
+			cout << "\n";
+		}
+		switch (_getch()) {
+		case 'w':
+		case 'W':
+			if (arr[playerY - 1][playerX] != 1 && arr[playerY - 1][playerX] != 2) {
+				playerY--;
+			}
+			break;
+		case 's':
+		case 'S':
+			if (arr[playerY + 1][playerX] != 1 && arr[playerY + 1][playerX] != 2) {
+				playerY++;
+			}
+			break;
+		case 'd':
+		case 'D':
+			if (arr[playerY][playerX + 1] != 1 && arr[playerY][playerX + 1] != 2) {
+				playerX++;
+
+			}
+			break;
+		case 'a':
+		case 'A':
+			if (arr[playerY][playerX - 1] != 1 && arr[playerY][playerX - 1] != 2) {
+				playerX--;
+			}
+			break;
+		case 27:
+			return 0;
+		}
+	}
+			return 0;
+}
